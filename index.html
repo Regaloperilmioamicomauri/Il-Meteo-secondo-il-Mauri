@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b1220" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Meteo Lab Lombardia — Cruscotto Previsore</title>
+  <title>Il Meteo secondo il Mauri</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
     :root {
@@ -35,10 +35,7 @@
       padding: 16px;
     }
 
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-    }
+    .container { max-width: 1120px; margin: 0 auto; }
 
     header {
       display: flex;
@@ -59,11 +56,7 @@
       gap: 8px;
     }
 
-    .brand p {
-      color: var(--muted);
-      font-size: 0.85rem;
-      margin-top: 2px;
-    }
+    .brand p { color: var(--muted); font-size: 0.85rem; margin-top: 2px; }
 
     .update-badge {
       font-size: 0.78rem;
@@ -86,7 +79,6 @@
       font-size: 0.8rem;
     }
 
-    /* Selettore Località */
     .locations-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
@@ -105,10 +97,7 @@
       transition: all 0.18s ease;
     }
 
-    .loc-btn:hover {
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
+    .loc-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
 
     .loc-btn.active {
       background: linear-gradient(145deg, #1b3154, #14243e);
@@ -116,13 +105,7 @@
       box-shadow: 0 0 0 1px var(--accent), 0 8px 22px rgba(56, 189, 248, 0.14);
     }
 
-    .loc-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 6px;
-    }
-
+    .loc-top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
     .loc-name { font-weight: 700; font-size: 0.96rem; }
     .loc-elev { font-size: 0.74rem; color: var(--muted); }
     .loc-type { font-size: 0.72rem; color: var(--accent); margin-bottom: 6px; display: block; }
@@ -139,7 +122,6 @@
 
     .loc-mini strong { color: var(--text); }
 
-    /* Griglia KPI Principale */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -165,56 +147,20 @@
       align-items: center;
     }
 
-    .hero-temp {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-
-    .temp-big {
-      font-size: 2.7rem;
-      font-weight: 800;
-      line-height: 1;
-      letter-spacing: -0.03em;
-    }
-
-    .wx-desc {
-      text-align: right;
-    }
-
+    .hero-temp { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .temp-big { font-size: 2.7rem; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+    .wx-desc { text-align: right; }
     .wx-emoji { font-size: 2.2rem; display: block; line-height: 1.1; }
     .wx-text { font-size: 0.88rem; color: var(--muted); }
 
-    .metrics-2col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .metric-box {
-      background: var(--bg-soft);
-      border-radius: 10px;
-      padding: 10px;
-    }
-
-    .metric-label {
-      font-size: 0.72rem;
-      color: var(--muted);
-      display: block;
-    }
-
-    .metric-val {
-      font-size: 1.08rem;
-      font-weight: 700;
-      margin-top: 2px;
-      display: block;
-    }
+    .metrics-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .metric-box { background: var(--bg-soft); border-radius: 10px; padding: 10px; }
+    .metric-label { font-size: 0.72rem; color: var(--muted); display: block; }
+    .metric-val { font-size: 1.08rem; font-weight: 700; margin-top: 2px; display: block; }
 
     .snow-color { color: var(--snow); }
     .rain-color { color: #60a5fa; }
     .warm-color { color: var(--warm); }
-    .ok-color { color: var(--ok); }
 
     .snow-banner {
       margin-top: 10px;
@@ -226,17 +172,8 @@
       color: var(--snow);
     }
 
-    /* Sezione Grafici */
-    .chart-card {
-      margin-bottom: 18px;
-    }
-
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
+    .chart-card { margin-bottom: 18px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 
     .tab-btn {
       background: var(--bg-soft);
@@ -247,32 +184,13 @@
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s;
     }
 
-    .tab-btn.active {
-      background: var(--accent);
-      color: #061324;
-      border-color: var(--accent);
-    }
+    .tab-btn.active { background: var(--accent); color: #061324; border-color: var(--accent); }
+    .chart-wrap { position: relative; height: 320px; width: 100%; }
+    .chart-note { font-size: 0.78rem; color: var(--muted); margin-top: 10px; }
 
-    .chart-wrap {
-      position: relative;
-      height: 320px;
-      width: 100%;
-    }
-
-    .chart-note {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 10px;
-    }
-
-    /* Previsione 7 giorni */
-    .daily-list {
-      display: grid;
-      gap: 8px;
-    }
+    .daily-list { display: grid; gap: 8px; }
 
     .daily-row {
       display: grid;
@@ -286,32 +204,14 @@
     }
 
     @media (max-width: 680px) {
-      .daily-row {
-        grid-template-columns: 1.3fr 0.5fr 1fr 1fr;
-        font-size: 0.8rem;
-      }
+      .daily-row { grid-template-columns: 1.3fr 0.5fr 1fr 1fr; font-size: 0.8rem; }
       .hide-sm { display: none; }
     }
 
-    /* Layout inferiore: 7 giorni + Taccuino */
-    .bottom-grid {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 14px;
-      margin-bottom: 24px;
-    }
+    .bottom-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 14px; margin-bottom: 24px; }
+    @media (max-width: 900px) { .bottom-grid { grid-template-columns: 1fr; } }
 
-    @media (max-width: 900px) {
-      .bottom-grid { grid-template-columns: 1fr; }
-    }
-
-    /* Taccuino Previsore */
-    .note-form {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
+    .note-form { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
 
     .note-form textarea, .note-form input {
       width: 100%;
@@ -324,11 +224,7 @@
       font-size: 0.88rem;
     }
 
-    .note-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .note-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .btn-primary {
       background: var(--accent);
@@ -352,13 +248,7 @@
       cursor: pointer;
     }
 
-    .saved-notes {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-height: 280px;
-      overflow-y: auto;
-    }
+    .saved-notes { display: flex; flex-direction: column; gap: 8px; max-height: 280px; overflow-y: auto; }
 
     .note-item {
       background: var(--bg-soft);
@@ -368,21 +258,8 @@
       font-size: 0.84rem;
     }
 
-    .note-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.74rem;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .note-del {
-      background: none;
-      border: none;
-      color: var(--danger);
-      cursor: pointer;
-      font-size: 0.74rem;
-    }
+    .note-meta { display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--muted); margin-bottom: 4px; }
+    .note-del { background: none; border: none; color: var(--danger); cursor: pointer; font-size: 0.74rem; }
 
     .status-msg {
       padding: 12px;
@@ -395,20 +272,14 @@
       font-size: 0.88rem;
     }
 
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.76rem;
-      padding: 12px 0 20px;
-    }
+    footer { text-align: center; color: var(--muted); font-size: 0.76rem; padding: 12px 0 20px; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <div class="brand">
-        <!-- QUI PUOI CAMBIARE IL NOME DELL'APP CON IL NOME DEL TUO AMICO -->
-        <h1>📡 Meteo Lab Lombardia</h1>
+        <h1>📡 Il Meteo secondo il Mauri</h1>
         <p>Cruscotto modelli, neve e precipitazioni • Pianura, Brianza, Lago &amp; Triangolo Lariano</p>
       </div>
       <div class="update-badge">
@@ -419,12 +290,9 @@
 
     <div id="errorBox" class="status-msg"></div>
 
-    <!-- Selettore 5 località con panoramica 48h -->
     <section class="locations-grid" id="locationsGrid"></section>
 
-    <!-- Cruscotto principale -->
     <section class="kpi-grid">
-      <!-- Card 1: Situazione attuale -->
       <div class="card">
         <div class="card-title">
           <span id="currentLocLabel">Situazione Attuale</span>
@@ -457,7 +325,6 @@
         </div>
       </div>
 
-      <!-- Card 2: Focus Neve & Quota -->
       <div class="card">
         <div class="card-title">
           <span>❄️ Focus Neve &amp; Quota</span>
@@ -481,12 +348,9 @@
             <span class="metric-val snow-color" id="snowDepth">0 cm</span>
           </div>
         </div>
-        <div class="snow-banner" id="snowVerdict">
-          Analisi termica in corso...
-        </div>
+        <div class="snow-banner" id="snowVerdict">Analisi termica in corso...</div>
       </div>
 
-      <!-- Card 3: Focus Precipitazioni & Instabilità -->
       <div class="card">
         <div class="card-title">
           <span>🌧️ Precipitazioni &amp; Atmosfera</span>
@@ -516,7 +380,6 @@
       </div>
     </section>
 
-    <!-- Sezione Grafici -->
     <section class="card chart-card">
       <div class="card-title">
         <span>📈 Analisi Grafica &amp; Confronto Modelli</span>
@@ -534,7 +397,6 @@
       <p class="chart-note" id="chartNote"></p>
     </section>
 
-    <!-- Previsione 7 giorni + Taccuino del Previsore -->
     <section class="bottom-grid">
       <div class="card">
         <div class="card-title">
@@ -546,7 +408,7 @@
 
       <div class="card">
         <div class="card-title">
-          <span>📝 Taccuino del Previsore</span>
+          <span>📝 Taccuino del Mauri</span>
           <span>Salvato sul dispositivo</span>
         </div>
         <div class="note-form">
@@ -563,7 +425,7 @@
 
     <footer>
       Dati meteorologici in tempo reale forniti da Open-Meteo (ICON, ECMWF IFS, NOAA GFS).<br />
-      Fatto su misura per monitorare Pianura, Brianza, Lago di Como e Triangolo Lariano.
+      Il Meteo secondo il Mauri • Pianura, Brianza, Lago di Como e Triangolo Lariano.
     </footer>
   </div>
 
@@ -632,10 +494,7 @@
 
     function showError(msg) {
       const el = document.getElementById('errorBox');
-      if (!msg) {
-        el.style.display = 'none';
-        return;
-      }
+      if (!msg) { el.style.display = 'none'; return; }
       el.textContent = msg;
       el.style.display = 'block';
     }
@@ -673,4 +532,369 @@
       const res = await fetch(url);
       if (!res.ok) throw new Error('Errore nel caricamento panoramica Lombardia');
       const data = await res.json();
-     
+      const list = Array.isArray(data) ? data : [data];
+
+      LOCATIONS.forEach((loc, i) => {
+        const d = list[i];
+        if (!d) return;
+        const rain48 = (d.hourly.rain || []).slice(0, 48).reduce((a, b) => a + (b || 0), 0);
+        const snow48 = (d.hourly.snowfall || []).slice(0, 48).reduce((a, b) => a + (b || 0), 0);
+        overviewMap[loc.id] = { temp: d.current.temperature_2m, rain48, snow48 };
+      });
+      renderLocationCards();
+    }
+
+    async function fetchLocationDetail(loc) {
+      const mainUrl = `https://api.open-meteo.com/v1/forecast?latitude=${loc.lat}&longitude=${loc.lon}&elevation=${loc.elev}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,rain,snowfall,weather_code,cloud_cover,surface_pressure,wind_speed_10m,wind_direction_10m,wind_gusts_10m&hourly=temperature_2m,dew_point_2m,precipitation,rain,snowfall,snow_depth,freezing_level_height,cape,cloud_cover_low,cloud_cover_mid,cloud_cover_high,surface_pressure&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,rain_sum,snowfall_sum,precipitation_probability_max,wind_speed_10m_max&timezone=Europe%2FRome&forecast_days=7`;
+      const modelsUrl = `https://api.open-meteo.com/v1/forecast?latitude=${loc.lat}&longitude=${loc.lon}&elevation=${loc.elev}&hourly=temperature_2m,precipitation&models=icon_seamless,ecmwf_ifs025,gfs_seamless&timezone=Europe%2FRome&forecast_days=4`;
+
+      const [mainRes, modRes] = await Promise.all([
+        fetch(mainUrl),
+        fetch(modelsUrl).catch(() => null)
+      ]);
+
+      if (!mainRes.ok) throw new Error('Impossibile contattare Open-Meteo. Controlla la connessione.');
+      currentData = await mainRes.json();
+      modelsData = (modRes && modRes.ok) ? await modRes.json() : null;
+
+      renderDashboard(loc);
+      renderChart(loc);
+      renderDaily();
+    }
+
+    function findCurrentHourIndex(times) {
+      const now = Date.now();
+      let bestIdx = 0;
+      let bestDiff = Infinity;
+      times.forEach((t, i) => {
+        const diff = Math.abs(new Date(t).getTime() - now);
+        if (diff < bestDiff) { bestDiff = diff; bestIdx = i; }
+      });
+      return bestIdx;
+    }
+
+    function renderDashboard(loc) {
+      const c = currentData.current;
+      const h = currentData.hourly;
+      const idx = findCurrentHourIndex(h.time);
+
+      document.getElementById('currentLocLabel').textContent = `${loc.name} • ${loc.type}`;
+      document.getElementById('currentElevLabel').textContent = `${loc.elev} m s.l.m.`;
+      document.getElementById('chartLocationTag').textContent = `${loc.name} (${loc.elev} m)`;
+
+      const [emoji, desc] = wmoInfo(c.weather_code);
+      document.getElementById('curTemp').textContent = `${c.temperature_2m.toFixed(1)}°`;
+      document.getElementById('curEmoji').textContent = emoji;
+      document.getElementById('curDesc').textContent = desc;
+
+      const dew = h.dew_point_2m[idx];
+      document.getElementById('curFeels').textContent = `${c.apparent_temperature.toFixed(1)}° / ${dew != null ? dew.toFixed(1) : '--'}°`;
+      document.getElementById('curWind').textContent = `${Math.round(c.wind_speed_10m)} km/h ${windDirLabel(c.wind_direction_10m)} (raf. ${Math.round(c.wind_gusts_10m)})`;
+      document.getElementById('curHum').textContent = `${Math.round(c.relative_humidity_2m)}% / ${Math.round(c.cloud_cover)}%`;
+      document.getElementById('curPress').textContent = `${Math.round(c.surface_pressure)} hPa`;
+
+      const slice24 = (arr) => arr.slice(idx, idx + 24);
+      const slice72 = (arr) => arr.slice(idx, idx + 72);
+      const sum = (arr) => arr.reduce((a, b) => a + (b || 0), 0);
+
+      const freezingNow = h.freezing_level_height[idx];
+      const estSnow = freezingNow != null ? Math.max(0, Math.round(freezingNow - 300)) : null;
+      const snow72 = sum(slice72(h.snowfall));
+      const depthNowCm = (h.snow_depth[idx] || 0) * 100;
+
+      document.getElementById('curFreezing').textContent = freezingNow != null ? `${Math.round(freezingNow)} m` : '--';
+      document.getElementById('estSnowLine').textContent = estSnow != null ? `~${estSnow} m` : '--';
+      document.getElementById('snow72').textContent = `${snow72.toFixed(1)} cm`;
+      document.getElementById('snowDepth').textContent = `${depthNowCm.toFixed(0)} cm`;
+
+      const snowVerdict = document.getElementById('snowVerdict');
+      if (snow72 >= 2) {
+        snowVerdict.textContent = `❄️ Segnale neve attivo su ${loc.name}: stimati ${snow72.toFixed(1)} cm nelle prossime 72 ore.`;
+      } else if (estSnow != null && estSnow <= loc.elev + 150) {
+        snowVerdict.textContent = `🧊 Quota neve vicina o inferiore a ${loc.name} (${loc.elev} m): con precipitazioni può nevicare.`;
+      } else {
+        snowVerdict.textContent = `⛰️ Quota neve stimata intorno ai ${estSnow != null ? estSnow : '--'} m: attualmente sopra l'altitudine di ${loc.name}.`;
+      }
+
+      const rain24 = sum(slice24(h.rain));
+      const rain72 = sum(slice72(h.rain));
+      const capeVals = slice72(h.cape).filter(v => v != null);
+      const capeMax = capeVals.length ? Math.max(...capeVals) : 0;
+      const frzVals = slice72(h.freezing_level_height).filter(v => v != null);
+      const minFrz = frzVals.length ? Math.min(...frzVals) : null;
+
+      document.getElementById('rain24').textContent = `${rain24.toFixed(1)} mm`;
+      document.getElementById('rain72').textContent = `${rain72.toFixed(1)} mm`;
+      document.getElementById('capeMax').textContent = `${Math.round(capeMax)} J/kg`;
+      document.getElementById('minFreezing72').textContent = minFrz != null ? `${Math.round(minFrz)} m` : '--';
+
+      const precipVerdict = document.getElementById('precipVerdict');
+      if (capeMax >= 800) {
+        precipVerdict.textContent = `⚡ Instabilità elevata (CAPE fino a ${Math.round(capeMax)} J/kg): attenzione a possibili temporali intensi.`;
+      } else if (rain72 >= 25) {
+        precipVerdict.textContent = `🌧️ Fase perturbata importante: accumuli stimati di ${rain72.toFixed(1)} mm in 72 ore.`;
+      } else if (rain72 >= 3) {
+        precipVerdict.textContent = `🌦️ Precipitazioni deboli o moderate previste nei prossimi 3 giorni (${rain72.toFixed(1)} mm).`;
+      } else {
+        precipVerdict.textContent = `☀️ Scarse o nulle precipitazioni previste nelle prossime 72 ore.`;
+      }
+    }
+
+    function renderChart(loc) {
+      if (!currentData || typeof Chart === 'undefined') return;
+      const ctx = document.getElementById('mainChart').getContext('2d');
+      if (chartInstance) { chartInstance.destroy(); chartInstance = null; }
+
+      const h = currentData.hourly;
+      const idx = findCurrentHourIndex(h.time);
+      const labels72 = h.time.slice(idx, idx + 72).map(fmtHour);
+      const noteEl = document.getElementById('chartNote');
+
+      const commonScales = {
+        x: {
+          ticks: { color: '#93a7c7', maxTicksLimit: 10 },
+          grid: { color: 'rgba(255,255,255,0.05)' }
+        }
+      };
+
+      if (activeTab === 'precipSnow') {
+        const rainData = h.rain.slice(idx, idx + 72);
+        const snowData = h.snowfall.slice(idx, idx + 72);
+        const freezingData = h.freezing_level_height.slice(idx, idx + 72);
+        const elevLine = labels72.map(() => loc.elev);
+
+        noteEl.textContent = `La linea rossa tratteggiata indica l'altitudine di ${loc.name} (${loc.elev} m). Quando la curva gialla dello Zero Termico si avvicina o scende sotto, le precipitazioni passano a neve.`;
+
+        chartInstance = new Chart(ctx, {
+          data: {
+            labels: labels72,
+            datasets: [
+              { type: 'bar', label: 'Pioggia (mm/h)', data: rainData, backgroundColor: 'rgba(59, 130, 246, 0.72)', yAxisID: 'y', order: 3 },
+              { type: 'bar', label: 'Neve (cm/h)', data: snowData, backgroundColor: 'rgba(186, 230, 253, 0.92)', yAxisID: 'y', order: 2 },
+              { type: 'line', label: 'Zero Termico (m)', data: freezingData, borderColor: '#f59e0b', backgroundColor: '#f59e0b', borderWidth: 2.5, pointRadius: 0, tension: 0.3, yAxisID: 'y1', order: 1 },
+              { type: 'line', label: `Altitudine ${loc.name} (${loc.elev} m)`, data: elevLine, borderColor: '#f87171', borderDash: [6, 6], borderWidth: 1.5, pointRadius: 0, yAxisID: 'y1', order: 0 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: { legend: { labels: { color: '#e8f0fe' } } },
+            scales: {
+              ...commonScales,
+              y: { position: 'left', beginAtZero: true, title: { display: true, text: 'mm pioggia / cm neve', color: '#93a7c7' }, ticks: { color: '#93a7c7' }, grid: { color: 'rgba(255,255,255,0.06)' } },
+              y1: { position: 'right', beginAtZero: true, title: { display: true, text: 'Quota (m s.l.m.)', color: '#f59e0b' }, ticks: { color: '#f59e0b' }, grid: { drawOnChartArea: false } }
+            }
+          }
+        });
+      } else if (activeTab === 'modelsTemp' || activeTab === 'modelsPrecip') {
+        if (!modelsData || !modelsData.hourly) {
+          noteEl.textContent = 'Confronto multi-modello momentaneamente non disponibile.';
+          return;
+        }
+        const mh = modelsData.hourly;
+        const mIdx = findCurrentHourIndex(mh.time);
+        const mLabels = mh.time.slice(mIdx, mIdx + 72).map(fmtHour);
+        const isTemp = activeTab === 'modelsTemp';
+        const prefix = isTemp ? 'temperature_2m' : 'precipitation';
+
+        const iconArr = (mh[`${prefix}_icon_seamless`] || []).slice(mIdx, mIdx + 72);
+        const ecmwfArr = (mh[`${prefix}_ecmwf_ifs025`] || []).slice(mIdx, mIdx + 72);
+        const gfsArr = (mh[`${prefix}_gfs_seamless`] || []).slice(mIdx, mIdx + 72);
+
+        noteEl.textContent = isTemp
+          ? 'Confronto diretto delle curve termiche: ICON (alta risoluzione centro-europea/alpina), ECMWF (modello europeo) e GFS (americano).'
+          : 'Confronto orario delle precipitazioni (mm/h): quando le tre curve si sovrappongono la previsione è molto affidabile.';
+
+        chartInstance = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: mLabels,
+            datasets: [
+              { label: 'ICON (DWD alta ris.)', data: iconArr, borderColor: '#38bdf8', borderWidth: 2.5, pointRadius: 0, tension: 0.25 },
+              { label: 'ECMWF (Europeo)', data: ecmwfArr, borderColor: '#34d399', borderWidth: 2.5, pointRadius: 0, tension: 0.25 },
+              { label: 'GFS (Americano)', data: gfsArr, borderColor: '#f472b6', borderWidth: 2, borderDash: [5, 4], pointRadius: 0, tension: 0.25 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: { legend: { labels: { color: '#e8f0fe' } } },
+            scales: {
+              ...commonScales,
+              y: { beginAtZero: !isTemp, title: { display: true, text: isTemp ? 'Temperatura (°C)' : 'Precipitazioni (mm/h)', color: '#93a7c7' }, ticks: { color: '#93a7c7' }, grid: { color: 'rgba(255,255,255,0.06)' } }
+            }
+          }
+        });
+      } else if (activeTab === 'cloudsPress') {
+        const low = h.cloud_cover_low.slice(idx, idx + 72);
+        const mid = h.cloud_cover_mid.slice(idx, idx + 72);
+        const high = h.cloud_cover_high.slice(idx, idx + 72);
+        const press = h.surface_pressure.slice(idx, idx + 72);
+
+        noteEl.textContent = 'Utile per distinguere nebbie/strati bassi padani da velature in quota, affiancato all’andamento barico (hPa).';
+
+        chartInstance = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: labels72,
+            datasets: [
+              { label: 'Nubi Basse (%)', data: low, borderColor: '#94a3b8', backgroundColor: 'rgba(148,163,184,0.18)', fill: true, pointRadius: 0, tension: 0.3, yAxisID: 'y' },
+              { label: 'Nubi Medie (%)', data: mid, borderColor: '#60a5fa', pointRadius: 0, tension: 0.3, yAxisID: 'y' },
+              { label: 'Nubi Alte (%)', data: high, borderColor: '#c084fc', borderDash: [4, 4], pointRadius: 0, tension: 0.3, yAxisID: 'y' },
+              { label: 'Pressione (hPa)', data: press, borderColor: '#fbbf24', borderWidth: 2.5, pointRadius: 0, tension: 0.3, yAxisID: 'y1' }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: { legend: { labels: { color: '#e8f0fe' } } },
+            scales: {
+              ...commonScales,
+              y: { position: 'left', min: 0, max: 100, title: { display: true, text: 'Copertura nuvolosa (%)', color: '#93a7c7' }, ticks: { color: '#93a7c7' }, grid: { color: 'rgba(255,255,255,0.06)' } },
+              y1: { position: 'right', title: { display: true, text: 'Pressione (hPa)', color: '#fbbf24' }, ticks: { color: '#fbbf24' }, grid: { drawOnChartArea: false } }
+            }
+          }
+        });
+      }
+    }
+
+    function renderDaily() {
+      const d = currentData.daily;
+      const list = document.getElementById('dailyList');
+      list.innerHTML = d.time.map((dateStr, i) => {
+        const dt = new Date(dateStr + 'T12:00:00');
+        const label = i === 0 ? 'Oggi' : dt.toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric', month: 'short' });
+        const [emoji] = wmoInfo(d.weather_code[i]);
+        const tMin = Math.round(d.temperature_2m_min[i]);
+        const tMax = Math.round(d.temperature_2m_max[i]);
+        const rain = (d.rain_sum[i] || 0).toFixed(1);
+        const snow = (d.snowfall_sum[i] || 0).toFixed(1);
+        const wind = Math.round(d.wind_speed_10m_max[i] || 0);
+
+        return `
+          <div class="daily-row">
+            <strong>${label}</strong>
+            <span style="font-size:1.25rem; text-align:center;">${emoji}</span>
+            <span><span style="color:#93a7c7;">${tMin}°</span> / <strong>${tMax}°</strong></span>
+            <span class="rain-color">💧 ${rain} mm</span>
+            <span class="snow-color hide-sm">❄️ ${snow} cm</span>
+            <span class="hide-sm" style="color:#93a7c7;">💨 ${wind} km/h</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+      const loc = LOCATIONS.find(l => l.id === selectedId);
+      renderChart(loc);
+    }
+
+    async function selectLocation(id) {
+      selectedId = id;
+      renderLocationCards();
+      const loc = LOCATIONS.find(l => l.id === id);
+      try {
+        showError('');
+        await fetchLocationDetail(loc);
+      } catch (err) {
+        showError(err.message);
+      }
+    }
+
+    async function refreshAll() {
+      document.getElementById('lastUpdate').textContent = 'Aggiornamento...';
+      try {
+        showError('');
+        await fetchOverviewAll();
+        const loc = LOCATIONS.find(l => l.id === selectedId);
+        await fetchLocationDetail(loc);
+        const now = new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+        document.getElementById('lastUpdate').textContent = `Aggiornato alle ${now}`;
+      } catch (err) {
+        showError(err.message);
+        document.getElementById('lastUpdate').textContent = 'Errore rete';
+      }
+    }
+
+    const STORAGE_KEY = 'meteo_mauri_notes_v1';
+
+    function loadNotes() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch { return []; }
+    }
+
+    function renderNotes() {
+      const notes = loadNotes();
+      const box = document.getElementById('savedNotes');
+      if (!notes.length) {
+        box.innerHTML = '<p style="color:#93a7c7; font-size:0.82rem;">Nessuna previsione salvata ancora. Scrivi qui la tua prossima analisi!</p>';
+        return;
+      }
+      box.innerHTML = notes.map((n, i) => `
+        <div class="note-item">
+          <div class="note-meta">
+            <span><strong>${n.loc}</strong> • ${n.date}</span>
+            <button class="note-del" onclick="deleteNote(${i})">Elimina</button>
+          </div>
+          <div style="font-weight:700; margin-bottom:2px;">${n.title}</div>
+          <div style="color:#cbd5e1; white-space:pre-wrap;">${n.body}</div>
+        </div>
+      `).join('');
+    }
+
+    function saveNote() {
+      const title = document.getElementById('noteTitle').value.trim();
+      const body = document.getElementById('noteBody').value.trim();
+      if (!title && !body) return;
+      const loc = LOCATIONS.find(l => l.id === selectedId);
+      const notes = loadNotes();
+      notes.unshift({
+        loc: loc.name,
+        date: new Date().toLocaleDateString('it-IT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }),
+        title: title || 'Nota meteo',
+        body
+      });
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(notes)); } catch {}
+      document.getElementById('noteTitle').value = '';
+      document.getElementById('noteBody').value = '';
+      renderNotes();
+    }
+
+    function deleteNote(index) {
+      const notes = loadNotes();
+      notes.splice(index, 1);
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(notes)); } catch {}
+      renderNotes();
+    }
+
+    async function copyForWhatsApp() {
+      const loc = LOCATIONS.find(l => l.id === selectedId);
+      const title = document.getElementById('noteTitle').value.trim();
+      const body = document.getElementById('noteBody').value.trim();
+      const temp = document.getElementById('curTemp').textContent;
+      const frz = document.getElementById('curFreezing').textContent;
+      const snow = document.getElementById('snow72').textContent;
+      const rain = document.getElementById('rain72').textContent;
+
+      const text = `📡 *IL METEO SECONDO IL MAURI*\n📍 *${loc.name}* (${loc.elev} m)\n🌡️ Ora: ${temp} | ❄️ Zero Termico: ${frz}\n📊 Prossime 72h: 🌧️ ${rain} | ❄️ ${snow}\n\n📝 *${title || 'Analisi del Mauri'}:*\n${body || '(Aggiungi qui il tuo commento)'}`;
+
+      try {
+        await navigator.clipboard.writeText(text);
+        alert('Bollettino copiato! Ora puoi incollarlo direttamente su WhatsApp.');
+      } catch {
+        prompt('Copia questo testo per WhatsApp:', text);
+      }
+    }
+
+    renderLocationCards();
+    renderNotes();
+    refreshAll();
+  </script>
+</body>
+</html>
