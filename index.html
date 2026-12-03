@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b1220" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Meteo Lab Lombardia — Cruscotto Previsore</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --bg-card: #131e33;
+      --bg-soft: #1a2842;
+      --border: #263859;
+      --text: #e8f0fe;
+      --muted: #93a7c7;
+      --accent: #38bdf8;
+      --snow: #bae6fd;
+      --rain: #3b82f6;
+      --warm: #f59e0b;
+      --danger: #f87171;
+      --ok: #34d399;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #162440 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.45;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand h1 {
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand p {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 2px;
+    }
+
+    .update-badge {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-refresh {
+      background: transparent;
+      border: none;
+      color: var(--accent);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    /* Selettore Località */
+    .locations-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .loc-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: left;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .loc-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .loc-btn.active {
+      background: linear-gradient(145deg, #1b3154, #14243e);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent), 0 8px 22px rgba(56, 189, 248, 0.14);
+    }
+
+    .loc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .loc-name { font-weight: 700; font-size: 0.96rem; }
+    .loc-elev { font-size: 0.74rem; color: var(--muted); }
+    .loc-type { font-size: 0.72rem; color: var(--accent); margin-bottom: 6px; display: block; }
+
+    .loc-mini {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 6px;
+      margin-top: 4px;
+    }
+
+    .loc-mini strong { color: var(--text); }
+
+    /* Griglia KPI Principale */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .card-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .hero-temp {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .temp-big {
+      font-size: 2.7rem;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .wx-desc {
+      text-align: right;
+    }
+
+    .wx-emoji { font-size: 2.2rem; display: block; line-height: 1.1; }
+    .wx-text { font-size: 0.88rem; color: var(--muted); }
+
+    .metrics-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .metric-box {
+      background: var(--bg-soft);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .metric-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .metric-val {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-top: 2px;
+      display: block;
+    }
+
+    .snow-color { color: var(--snow); }
+    .rain-color { color: #60a5fa; }
+    .warm-color { color: var(--warm); }
+    .ok-color { color: var(--ok); }
+
+    .snow-banner {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      font-size: 0.82rem;
+      color: var(--snow);
+    }
+
+    /* Sezione Grafici */
+    .chart-card {
+      margin-bottom: 18px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #061324;
+      border-color: var(--accent);
+    }
+
+    .chart-wrap {
+      position: relative;
+      height: 320px;
+      width: 100%;
+    }
+
+    .chart-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    /* Previsione 7 giorni */
+    .daily-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .daily-row {
+      display: grid;
+      grid-template-columns: 1.2fr 0.7fr 1fr 1fr 1fr 0.9fr;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-soft);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 680px) {
+      .daily-row {
+        grid-template-columns: 1.3fr 0.5fr 1fr 1fr;
+        font-size: 0.8rem;
+      }
+      .hide-sm { display: none; }
+    }
+
+    /* Layout inferiore: 7 giorni + Taccuino */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .bottom-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Taccuino Previsore */
+    .note-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .note-form textarea, .note-form input {
+      width: 100%;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+
+    .note-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #061324;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background: var(--bg-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .saved-notes {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    .note-item {
+      background: var(--bg-soft);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 0.84rem;
+    }
+
+    .note-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .note-del {
+      background: none;
+      border: none;
+      color: var(--danger);
+      cursor: pointer;
+      font-size: 0.74rem;
+    }
+
+    .status-msg {
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(248, 113, 113, 0.14);
+      border: 1px solid var(--danger);
+      color: #fecaca;
+      margin-bottom: 14px;
+      display: none;
+      font-size: 0.88rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.76rem;
+      padding: 12px 0 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <!-- QUI PUOI CAMBIARE IL NOME DELL'APP CON IL NOME DEL TUO AMICO -->
+        <h1>📡 Meteo Lab Lombardia</h1>
+        <p>Cruscotto modelli, neve e precipitazioni • Pianura, Brianza, Lago &amp; Triangolo Lariano</p>
+      </div>
+      <div class="update-badge">
+        <span id="lastUpdate">Caricamento dati...</span>
+        <button class="btn-refresh" onclick="refreshAll()">↻ Aggiorna</button>
+      </div>
+    </header>
+
+    <div id="errorBox" class="status-msg"></div>
+
+    <!-- Selettore 5 località con panoramica 48h -->
+    <section class="locations-grid" id="locationsGrid"></section>
+
+    <!-- Cruscotto principale -->
+    <section class="kpi-grid">
+      <!-- Card 1: Situazione attuale -->
+      <div class="card">
+        <div class="card-title">
+          <span id="currentLocLabel">Situazione Attuale</span>
+          <span id="currentElevLabel">--- m</span>
+        </div>
+        <div class="hero-temp">
+          <div class="temp-big" id="curTemp">--°</div>
+          <div class="wx-desc">
+            <span class="wx-emoji" id="curEmoji">⏳</span>
+            <span class="wx-text" id="curDesc">Caricamento...</span>
+          </div>
+        </div>
+        <div class="metrics-2col">
+          <div class="metric-box">
+            <span class="metric-label">Percepita / Rugiada</span>
+            <span class="metric-val" id="curFeels">--° / --°</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Vento &amp; Raffiche</span>
+            <span class="metric-val" id="curWind">-- km/h</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Umidità / Nubi</span>
+            <span class="metric-val" id="curHum">--% / --%</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Pressione</span>
+            <span class="metric-val" id="curPress">---- hPa</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Focus Neve & Quota -->
+      <div class="card">
+        <div class="card-title">
+          <span>❄️ Focus Neve &amp; Quota</span>
+          <span>Prossime 72h</span>
+        </div>
+        <div class="metrics-2col">
+          <div class="metric-box">
+            <span class="metric-label">Zero Termico ora</span>
+            <span class="metric-val warm-color" id="curFreezing">---- m</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Quota Neve stimata</span>
+            <span class="metric-val snow-color" id="estSnowLine">---- m</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Neve prevista (72h)</span>
+            <span class="metric-val snow-color" id="snow72">0.0 cm</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Neve al suolo (modello)</span>
+            <span class="metric-val snow-color" id="snowDepth">0 cm</span>
+          </div>
+        </div>
+        <div class="snow-banner" id="snowVerdict">
+          Analisi termica in corso...
+        </div>
+      </div>
+
+      <!-- Card 3: Focus Precipitazioni & Instabilità -->
+      <div class="card">
+        <div class="card-title">
+          <span>🌧️ Precipitazioni &amp; Atmosfera</span>
+          <span>Prossime 72h</span>
+        </div>
+        <div class="metrics-2col">
+          <div class="metric-box">
+            <span class="metric-label">Pioggia totale (24h)</span>
+            <span class="metric-val rain-color" id="rain24">0.0 mm</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Pioggia totale (72h)</span>
+            <span class="metric-val rain-color" id="rain72">0.0 mm</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Picco CAPE (72h)</span>
+            <span class="metric-val" id="capeMax">0 J/kg</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Zero Termico min (72h)</span>
+            <span class="metric-val warm-color" id="minFreezing72">---- m</span>
+          </div>
+        </div>
+        <div class="snow-banner" id="precipVerdict" style="background: rgba(59,130,246,0.12); border-color: rgba(59,130,246,0.3); color: #bfdbfe;">
+          Calcolo precipitazioni in corso...
+        </div>
+      </div>
+    </section>
+
+    <!-- Sezione Grafici -->
+    <section class="card chart-card">
+      <div class="card-title">
+        <span>📈 Analisi Grafica &amp; Confronto Modelli</span>
+        <span id="chartLocationTag">---</span>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="precipSnow" onclick="switchTab('precipSnow')">❄️ Neve, Pioggia &amp; Zero Termico (72h)</button>
+        <button class="tab-btn" data-tab="modelsTemp" onclick="switchTab('modelsTemp')">🌡️ Modelli: Temperatura (ICON vs ECMWF vs GFS)</button>
+        <button class="tab-btn" data-tab="modelsPrecip" onclick="switchTab('modelsPrecip')">💧 Modelli: Precipitazioni</button>
+        <button class="tab-btn" data-tab="cloudsPress" onclick="switchTab('cloudsPress')">☁️ Nubi per Quota &amp; Pressione</button>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="mainChart"></canvas>
+      </div>
+      <p class="chart-note" id="chartNote"></p>
+    </section>
+
+    <!-- Previsione 7 giorni + Taccuino del Previsore -->
+    <section class="bottom-grid">
+      <div class="card">
+        <div class="card-title">
+          <span>📅 Tendenza 7 Giorni</span>
+          <span>Min / Max • Pioggia • Neve • Vento</span>
+        </div>
+        <div class="daily-list" id="dailyList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>📝 Taccuino del Previsore</span>
+          <span>Salvato sul dispositivo</span>
+        </div>
+        <div class="note-form">
+          <input type="text" id="noteTitle" placeholder="Es. Weekend neve sopra i 1000m in Colma..." />
+          <textarea id="noteBody" rows="3" placeholder="Scrivi la tua analisi personale (modelli, quota neve, orari precipitazioni)..."></textarea>
+          <div class="note-actions">
+            <button class="btn-primary" onclick="saveNote()">Salva previsione</button>
+            <button class="btn-secondary" onclick="copyForWhatsApp()">📋 Copia per WhatsApp</button>
+          </div>
+        </div>
+        <div class="saved-notes" id="savedNotes"></div>
+      </div>
+    </section>
+
+    <footer>
+      Dati meteorologici in tempo reale forniti da Open-Meteo (ICON, ECMWF IFS, NOAA GFS).<br />
+      Fatto su misura per monitorare Pianura, Brianza, Lago di Como e Triangolo Lariano.
+    </footer>
+  </div>
+
+  <script>
+    const LOCATIONS = [
+      { id: 'milano', name: 'Milano', type: 'Pianura', elev: 122, lat: 45.4642, lon: 9.1900 },
+      { id: 'cantu', name: 'Cantù (CO)', type: 'Collina / Brianza', elev: 369, lat: 45.7385, lon: 9.1286 },
+      { id: 'como', name: 'Como', type: 'Lago / Prealpi', elev: 201, lat: 45.8081, lon: 9.0852 },
+      { id: 'colma', name: 'Colma di Sormano', type: 'Montagna (CO)', elev: 1124, lat: 45.8825, lon: 9.2167 },
+      { id: 'sanprimo', name: 'Monte San Primo', type: 'Vetta Triangolo Lariano', elev: 1682, lat: 45.9189, lon: 9.2108 }
+    ];
+
+    let selectedId = 'colma';
+    let activeTab = 'precipSnow';
+    let currentData = null;
+    let modelsData = null;
+    let overviewMap = {};
+    let chartInstance = null;
+
+    function wmoInfo(code) {
+      const map = {
+        0: ['☀️', 'Sereno'],
+        1: ['🌤️', 'Prevalentemente sereno'],
+        2: ['⛅', 'Parzialmente nuvoloso'],
+        3: ['☁️', 'Coperto'],
+        45: ['🌫️', 'Nebbia'],
+        48: ['🌫️', 'Nebbia con brina'],
+        51: ['🌦️', 'Pioviggine debole'],
+        53: ['🌦️', 'Pioviggine moderata'],
+        55: ['🌧️', 'Pioviggine intensa'],
+        56: ['🌨️', 'Pioviggine gelata'],
+        57: ['🌨️', 'Pioviggine gelata forte'],
+        61: ['🌧️', 'Pioggia debole'],
+        63: ['🌧️', 'Pioggia moderata'],
+        65: ['🌧️', 'Pioggia intensa'],
+        66: ['🧊', 'Pioggia gelata'],
+        67: ['🧊', 'Pioggia gelata intensa'],
+        71: ['🌨️', 'Neve debole'],
+        73: ['❄️', 'Neve moderata'],
+        75: ['❄️', 'Neve intensa'],
+        77: ['🌨️', 'Nevischio / grani'],
+        80: ['🌦️', 'Rovesci deboli'],
+        81: ['🌧️', 'Rovesci moderati'],
+        82: ['⛈️', 'Rovesci violenti'],
+        85: ['🌨️', 'Rovesci di neve deboli'],
+        86: ['❄️', 'Rovesci di neve intensi'],
+        95: ['⛈️', 'Temporale'],
+        96: ['⛈️', 'Temporale con grandine'],
+        99: ['⛈️', 'Temporale forte + grandine']
+      };
+      return map[code] || ['🌡️', 'Variabile'];
+    }
+
+    function windDirLabel(deg) {
+      if (deg == null) return '';
+      const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'];
+      return dirs[Math.round(deg / 45) % 8];
+    }
+
+    function fmtHour(iso) {
+      const d = new Date(iso);
+      const day = d.toLocaleDateString('it-IT', { weekday: 'short' });
+      const hh = String(d.getHours()).padStart(2, '0');
+      return `${day} ${hh}:00`;
+    }
+
+    function showError(msg) {
+      const el = document.getElementById('errorBox');
+      if (!msg) {
+        el.style.display = 'none';
+        return;
+      }
+      el.textContent = msg;
+      el.style.display = 'block';
+    }
+
+    function renderLocationCards() {
+      const grid = document.getElementById('locationsGrid');
+      grid.innerHTML = LOCATIONS.map(loc => {
+        const ov = overviewMap[loc.id];
+        const tempStr = ov ? `${ov.temp.toFixed(1)}°` : '--°';
+        const rainStr = ov ? `${ov.rain48.toFixed(1)} mm` : '--';
+        const snowStr = ov ? `${ov.snow48.toFixed(1)} cm` : '--';
+        return `
+          <button class="loc-btn ${loc.id === selectedId ? 'active' : ''}" onclick="selectLocation('${loc.id}')">
+            <div class="loc-top">
+              <span class="loc-name">${loc.name}</span>
+              <span class="loc-elev">${loc.elev} m</span>
+            </div>
+            <span class="loc-type">${loc.type}</span>
+            <div class="loc-mini">
+              <span>Ora: <strong>${tempStr}</strong></span>
+              <span>💧 <strong>${rainStr}</strong></span>
+              <span>❄️ <strong>${snowStr}</strong></span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    async function fetchOverviewAll() {
+      const lats = LOCATIONS.map(l => l.lat).join(',');
+      const lons = LOCATIONS.map(l => l.lon).join(',');
+      const elevs = LOCATIONS.map(l => l.elev).join(',');
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&elevation=${elevs}&current=temperature_2m&hourly=rain,snowfall&timezone=Europe%2FRome&forecast_days=2`;
+
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('Errore nel caricamento panoramica Lombardia');
+      const data = await res.json();
+     
