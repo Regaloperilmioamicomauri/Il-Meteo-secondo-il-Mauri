@@ -1,0 +1,14 @@
+{
+  "updatedAt": "2026-12-03T19:37:02.657Z",
+  "alertLevel": "calm",
+  "title": "Prova",
+  "snowLine": "Che ne so",
+  "slots": {
+    "mattina": "Mau spero ti piaccia",
+    "pomeriggio": "Ahah",
+    "sera": "Evvau",
+    "weekend": ""
+  },
+  "advice": "Drogati",
+  "history": []
+}
