@@ -1,14 +1,20 @@
 {
-  "updatedAt": "2026-12-03T19:37:02.657Z",
+  "updatedAt": "2026-12-03T19:51:08.299Z",
   "alertLevel": "calm",
-  "title": "Prova",
-  "snowLine": "Che ne so",
+  "title": "Bollettino 0 (di prova) Il prossimo è il tuo Mauri",
+  "snowLine": "",
   "slots": {
-    "mattina": "Mau spero ti piaccia",
-    "pomeriggio": "Ahah",
-    "sera": "Evvau",
+    "mattina": "",
+    "pomeriggio": "",
+    "sera": "",
     "weekend": ""
   },
-  "advice": "Drogati",
-  "history": []
+  "advice": "",
+  "history": [
+    {
+      "title": "Prova",
+      "snowLine": "Che ne so",
+      "updatedAt": "2026-12-03T19:37:02.657Z"
+    }
+  ]
 }
